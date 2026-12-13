@@ -1,0 +1,208 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="An interactive quiz application with categories, timers, score tracking and performance results.">
+
+    <title>QuizMaster | Test Your Knowledge</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main class="app-container">
+
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo">
+                <span class="logo-icon">🧠</span>
+                <h1>QuizMaster</h1>
+            </div>
+
+            <p class="header-subtitle">
+                Challenge Your Knowledge
+            </p>
+        </header>
+
+        <!-- Start Screen -->
+        <section id="start-screen" class="screen active">
+
+            <div class="welcome-content">
+                <div class="welcome-icon">🎯</div>
+
+                <h2>Ready to Test Your Knowledge?</h2>
+
+                <p>
+                    Challenge yourself with exciting questions
+                    and track your performance.
+                </p>
+
+                <div class="quiz-info">
+                    <div class="info-item">
+                        <span>📝</span>
+                        <strong>10 Questions</strong>
+                    </div>
+
+                    <div class="info-item">
+                        <span>⏱️</span>
+                        <strong>15 Seconds Each</strong>
+                    </div>
+
+                    <div class="info-item">
+                        <span>🏆</span>
+                        <strong>Track Your Score</strong>
+                    </div>
+                </div>
+
+                <button id="start-btn" class="primary-btn">
+                    Start Quiz →
+                </button>
+            </div>
+
+        </section>
+
+        <!-- Quiz Screen -->
+        <section id="quiz-screen" class="screen">
+
+            <div class="quiz-top-bar">
+                <div class="question-counter">
+                    Question <span id="current-question">1</span>
+                    of <span id="total-questions">10</span>
+                </div>
+
+                <div class="timer">
+                    <span>⏳</span>
+                    <span id="timer">15</span>s
+                </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="progress-container">
+                <div id="progress-bar" class="progress-bar"></div>
+            </div>
+
+            <!-- Question -->
+            <div class="question-container">
+                <span id="question-category" class="category-label">
+                    General Knowledge
+                </span>
+
+                <h2 id="question-text">
+                    Question will appear here.
+                </h2>
+            </div>
+
+            <!-- Answer Options -->
+            <div id="options-container" class="options-container">
+
+                <button class="option-btn" data-option="A">
+                    <span class="option-letter">A</span>
+                    <span class="option-text">Option A</span>
+                </button>
+
+                <button class="option-btn" data-option="B">
+                    <span class="option-letter">B</span>
+                    <span class="option-text">Option B</span>
+                </button>
+
+                <button class="option-btn" data-option="C">
+                    <span class="option-letter">C</span>
+                    <span class="option-text">Option C</span>
+                </button>
+
+                <button class="option-btn" data-option="D">
+                    <span class="option-letter">D</span>
+                    <span class="option-text">Option D</span>
+                </button>
+
+            </div>
+
+            <!-- Feedback -->
+            <p id="feedback-message" class="feedback-message"
+               aria-live="polite"></p>
+
+            <!-- Navigation -->
+            <div class="quiz-footer">
+
+                <div class="score-display">
+                    Score: <span id="current-score">0</span>
+                </div>
+
+                <button id="next-btn" class="primary-btn" disabled>
+                    Next Question →
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- Result Screen -->
+        <section id="result-screen" class="screen">
+
+            <div class="result-content">
+
+                <div class="result-icon">🏆</div>
+
+                <h2>Quiz Completed!</h2>
+
+                <p id="result-message">
+                    Great effort! Here is your performance.
+                </p>
+
+                <div class="score-card">
+
+                    <span>Your Final Score</span>
+
+                    <h3>
+                        <span id="final-score">0</span>
+                        /
+                        <span id="final-total">10</span>
+                    </h3>
+
+                    <p>
+                        <span id="percentage">0</span>% Accuracy
+                    </p>
+
+                </div>
+
+                <div class="result-details">
+
+                    <div class="result-item">
+                        <span>✅ Correct</span>
+                        <strong id="correct-answers">0</strong>
+                    </div>
+
+                    <div class="result-item">
+                        <span>❌ Incorrect</span>
+                        <strong id="incorrect-answers">0</strong>
+                    </div>
+
+                    <div class="result-item">
+                        <span>⭐ Best Score</span>
+                        <strong id="best-score">0</strong>
+                    </div>
+
+                </div>
+
+                <button id="restart-btn" class="primary-btn">
+                    Try Again ↻
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <p>© 2026 QuizMaster. Learn. Play. Improve.</p>
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
