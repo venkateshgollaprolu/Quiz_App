@@ -1,903 +1,598 @@
 
-/* =====================================================
-   QUIZMASTER - QUIZ APPLICATION
-   Consolidated JavaScript
-   Features: Quiz Logic, Categories, Timer, Score,
-   Results, Progress Tracking and Local Storage
-===================================================== */
+"use strict";
 
+// ==========================================
+// QUIZ APP CONFIGURATION
+// ==========================================
 
-/* =====================================================
-   1. QUIZ CONFIGURATION
-===================================================== */
+const QUESTIONS_PER_QUIZ = 10;
+const QUESTION_TIME = 15;
 
-const QUIZ_CONFIG = {
-    questionTime: 15,
-    storageKey: "quizMasterBestPercentage"
-};
+const USED_QUESTIONS_KEY = "quizUsedQuestionIds";
+const BEST_SCORE_KEY = "quizBestScore";
 
-
-/* =====================================================
-   2. QUESTION DATABASE
-===================================================== */
-
-const questions = [
-
-    {
-        category: "Computer Science",
-        question: "Which language is primarily used to structure web pages?",
-        options: ["Python", "HTML", "Java", "C++"],
-        answer: 1
-    },
-
-    {
-        category: "Computer Science",
-        question: "What does CPU stand for?",
-        options: [
-            "Central Processing Unit",
-            "Computer Personal Unit",
-            "Central Program Utility",
-            "Control Processing User"
-        ],
-        answer: 0
-    },
-
-    {
-        category: "Programming",
-        question: "Which keyword is used to declare a variable in JavaScript?",
-        options: ["define", "variable", "let", "integer"],
-        answer: 2
-    },
-
-    {
-        category: "General Knowledge",
-        question: "What is the capital city of Japan?",
-        options: ["Beijing", "Seoul", "Bangkok", "Tokyo"],
-        answer: 3
-    },
-
-    {
-        category: "Science",
-        question: "Which planet is known as the Red Planet?",
-        options: ["Venus", "Mars", "Jupiter", "Saturn"],
-        answer: 1
-    },
-
-    {
-        category: "Computer Science",
-        question: "Which of the following is an input device?",
-        options: ["Monitor", "Printer", "Keyboard", "Speaker"],
-        answer: 2
-    },
-
-    {
-        category: "Programming",
-        question: "Which symbol is used for single-line comments in JavaScript?",
-        options: ["<!-- -->", "//", "**", "##"],
-        answer: 1
-    },
-
-    {
-        category: "Science",
-        question: "What is the chemical formula of water?",
-        options: ["CO2", "O2", "H2O", "NaCl"],
-        answer: 2
-    },
-
-    {
-        category: "Computer Science",
-        question: "Which data structure follows the FIFO principle?",
-        options: ["Stack", "Queue", "Tree", "Graph"],
-        answer: 1
-    },
-
-    {
-        category: "General Knowledge",
-        question: "How many continents are there on Earth?",
-        options: ["Five", "Six", "Seven", "Eight"],
-        answer: 2
-    }
-
-];
-
-
-/* =====================================================
-   3. DOM ELEMENT REFERENCES
-===================================================== */
-
-// Screens
+// ==========================================
+// DOM ELEMENTS
+// ==========================================
 
 const startScreen = document.getElementById("start-screen");
 const quizScreen = document.getElementById("quiz-screen");
 const resultScreen = document.getElementById("result-screen");
 
+const startButton =
+  document.getElementById("start-btn") ||
+  startScreen?.querySelector("button");
 
-// Buttons
-
-const startButton = document.getElementById("start-btn");
-const nextButton = document.getElementById("next-btn");
 const restartButton = document.getElementById("restart-btn");
-
-
-// Category
+const nextButton = document.getElementById("next-btn");
 
 const categorySelect = document.getElementById("category-select");
 
+const currentQuestionElement = document.getElementById("current-question");
+const totalQuestionsElement = document.getElementById("total-questions");
+const timerElement = document.getElementById("timer");
 
-// Question elements
+const progressBar = document.getElementById("progress-bar");
+const questionCategory = document.getElementById("question-category");
+const questionText = document.getElementById("question-text");
+const optionsContainer = document.getElementById("options-container");
+const feedbackMessage = document.getElementById("feedback-message");
 
-const currentQuestionElement =
-    document.getElementById("current-question");
+const currentScoreElement = document.getElementById("current-score");
+const liveCorrectElement = document.getElementById("live-correct");
+const liveIncorrectElement = document.getElementById("live-incorrect");
 
-const totalQuestionsElement =
-    document.getElementById("total-questions");
+const bestScoreElement = document.getElementById("best-score");
 
-const questionTextElement =
-    document.getElementById("question-text");
-
-const categoryElement =
-    document.getElementById("question-category");
-
-
-// Answer elements
-
-const optionsContainer =
-    document.getElementById("options-container");
-
-const feedbackMessage =
-    document.getElementById("feedback-message");
-
-
-// Progress
-
-const progressBar =
-    document.getElementById("progress-bar");
-
-const progressContainer =
-    document.querySelector(".progress-container");
-
-
-// Timer
-
-const timerElement =
-    document.getElementById("timer");
-
-
-// Live score
-
-const currentScoreElement =
-    document.getElementById("current-score");
-
-const liveCorrectElement =
-    document.getElementById("live-correct");
-
-const liveIncorrectElement =
-    document.getElementById("live-incorrect");
-
-
-// Final results
-
+// Result elements: support common IDs used in earlier versions.
 const finalScoreElement =
-    document.getElementById("final-score");
+  document.getElementById("final-score") ||
+  document.getElementById("score");
 
 const finalTotalElement =
-    document.getElementById("final-total");
+  document.getElementById("final-total") ||
+  document.getElementById("total-score");
 
 const percentageElement =
-    document.getElementById("percentage");
+  document.getElementById("percentage") ||
+  document.getElementById("score-percentage");
 
-const correctAnswersElement =
-    document.getElementById("correct-answers");
+const correctCountElement =
+  document.getElementById("correct-count") ||
+  document.getElementById("correct-answers");
 
-const incorrectAnswersElement =
-    document.getElementById("incorrect-answers");
+const incorrectCountElement =
+  document.getElementById("incorrect-count") ||
+  document.getElementById("incorrect-answers");
 
-const bestScoreElement =
-    document.getElementById("best-score");
-
-const resultMessageElement =
-    document.getElementById("result-message");
-
-
-/* =====================================================
-   4. QUIZ STATE VARIABLES
-===================================================== */
+// ==========================================
+// QUIZ STATE
+// ==========================================
 
 let quizQuestions = [];
-
 let currentQuestionIndex = 0;
 
 let score = 0;
-
 let correctAnswers = 0;
-
 let incorrectAnswers = 0;
 
-let selectedAnswer = false;
-
-let timeRemaining = QUIZ_CONFIG.questionTime;
-
+let timeLeft = QUESTION_TIME;
 let timerInterval = null;
+let answerLocked = false;
 
-let quizCategory = "All";
+// ==========================================
+// SAFE LOCAL STORAGE FUNCTIONS
+// ==========================================
 
-let quizCompleted = false;
-
-
-/* =====================================================
-   5. SCREEN MANAGEMENT
-===================================================== */
-
-function showScreen(screen) {
-
-    startScreen.classList.remove("active");
-
-    quizScreen.classList.remove("active");
-
-    resultScreen.classList.remove("active");
-
-    screen.classList.add("active");
-
+function readStorage(key, fallback) {
+  try {
+    const value = localStorage.getItem(key);
+    return value === null ? fallback : JSON.parse(value);
+  } catch (error) {
+    console.warn("Could not read Local Storage:", error);
+    return fallback;
+  }
 }
 
+function writeStorage(key, value) {
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+    return true;
+  } catch (error) {
+    console.warn("Could not save Local Storage:", error);
+    return false;
+  }
+}
 
-/* =====================================================
-   6. TIMER MANAGEMENT
-===================================================== */
+// ==========================================
+// RANDOM SHUFFLE — FISHER-YATES ALGORITHM
+// ==========================================
 
-function stopTimer() {
+function shuffleArray(array) {
+  const shuffled = [...array];
 
-    if (timerInterval !== null) {
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
 
-        clearInterval(timerInterval);
+    [shuffled[i], shuffled[j]] = [
+      shuffled[j],
+      shuffled[i]
+    ];
+  }
 
-        timerInterval = null;
+  return shuffled;
+}
 
+// ==========================================
+// CATEGORY NORMALIZATION
+// ==========================================
+
+function getSelectedCategory() {
+  const value = categorySelect?.value || "all";
+  const normalized = value.toLowerCase().replace(/[^a-z]/g, "");
+
+  if (normalized === "all" || normalized === "allcategories") {
+    return "All";
+  }
+
+  const categories = [
+    "Computer Science",
+    "Programming",
+    "Science",
+    "General Knowledge"
+  ];
+
+  return categories.find(category =>
+    category.toLowerCase().replace(/[^a-z]/g, "") === normalized
+  ) || "All";
+}
+
+// ==========================================
+// QUESTION BANK VALIDATION
+// ==========================================
+
+function validateQuestionBank() {
+  if (!Array.isArray(questionBank) || questionBank.length === 0) {
+    throw new Error("Question bank is missing or empty.");
+  }
+
+  const ids = new Set();
+
+  for (const question of questionBank) {
+    if (
+      !question.id ||
+      !question.category ||
+      !question.question ||
+      !Array.isArray(question.options) ||
+      question.options.length !== 4 ||
+      !Number.isInteger(question.answer) ||
+      question.answer < 0 ||
+      question.answer > 3
+    ) {
+      throw new Error("Invalid question found: " + question.id);
     }
 
-}
-
-
-function startTimer() {
-
-    stopTimer();
-
-    timeRemaining = QUIZ_CONFIG.questionTime;
-
-    updateTimerDisplay();
-
-    timerInterval = setInterval(() => {
-
-        timeRemaining--;
-
-        updateTimerDisplay();
-
-        if (timeRemaining <= 0) {
-
-            stopTimer();
-
-            handleTimeUp();
-
-        }
-
-    }, 1000);
-
-}
-
-
-function updateTimerDisplay() {
-
-    timerElement.textContent = timeRemaining;
-
-    // Change timer colour when time is running low
-
-    if (timeRemaining <= 5) {
-
-        timerElement.style.color = "#ef4444";
-
-    } else {
-
-        timerElement.style.color = "#f4f6ff";
-
+    if (ids.has(question.id)) {
+      throw new Error("Duplicate question ID: " + question.id);
     }
 
+    ids.add(question.id);
+  }
 }
 
+// ==========================================
+// NO-REPEAT QUESTION SELECTION
+// ==========================================
 
-function handleTimeUp() {
+function getRandomQuestions(category) {
+  const eligibleQuestions = category === "All"
+    ? questionBank
+    : questionBank.filter(question =>
+        question.category === category
+      );
 
-    if (selectedAnswer || quizCompleted) {
-        return;
-    }
+  if (eligibleQuestions.length < QUESTIONS_PER_QUIZ) {
+    throw new Error(
+      `Category ${category} needs at least ${QUESTIONS_PER_QUIZ} questions.`
+    );
+  }
 
-    selectedAnswer = true;
+  // Each category has its own history.
+  const storageKey = `${USED_QUESTIONS_KEY}_${category
+    .toLowerCase()
+    .replace(/[^a-z]/g, "")}`;
 
-    incorrectAnswers++;
+  const allIds = eligibleQuestions.map(question => question.id);
+  const storedIds = readStorage(storageKey, []);
 
-    const currentQuestion = quizQuestions[currentQuestionIndex];
+  const validUsedIds = Array.isArray(storedIds)
+    ? storedIds.filter(id => allIds.includes(id))
+    : [];
 
-    const correctButton =
-        optionsContainer.children[currentQuestion.answer];
+  const usedSet = new Set(validUsedIds);
 
-    // Reveal the correct answer
+  // Find questions that have not appeared in this cycle.
+  const unseenQuestions = eligibleQuestions.filter(
+    question => !usedSet.has(question.id)
+  );
 
-    if (correctButton) {
+  let selectedQuestions = [];
 
-        correctButton.classList.add("correct");
+  if (unseenQuestions.length >= QUESTIONS_PER_QUIZ) {
+    // Enough unseen questions: select only unseen questions.
+    selectedQuestions = shuffleArray(unseenQuestions)
+      .slice(0, QUESTIONS_PER_QUIZ);
+  } else {
+    // Use every remaining unseen question first.
+    const remainingQuestions = shuffleArray(unseenQuestions);
 
-    }
+    const requiredFromUsed =
+      QUESTIONS_PER_QUIZ - remainingQuestions.length;
 
-    // Disable every option
+    // Fill the remaining slots from previously used questions.
+    const previouslyUsedQuestions = shuffleArray(
+      eligibleQuestions.filter(question =>
+        usedSet.has(question.id)
+      )
+    );
 
-    disableOptions();
+    selectedQuestions = [
+      ...remainingQuestions,
+      ...previouslyUsedQuestions.slice(0, requiredFromUsed)
+    ];
+  }
 
-    feedbackMessage.textContent =
-        "⏰ Time's up! The correct answer is highlighted.";
+  // Randomize the order of all 10 selected questions.
+  selectedQuestions = shuffleArray(selectedQuestions);
 
-    feedbackMessage.style.color = "#ef4444";
+  // Add selected questions to the history.
+  for (const question of selectedQuestions) {
+    usedSet.add(question.id);
+  }
 
-    updateLiveScore();
+  // When every question has appeared, clear the cycle.
+  // The next attempt starts a fresh cycle.
+  const updatedHistory = usedSet.size >= eligibleQuestions.length
+    ? []
+    : [...usedSet];
 
-    enableNextButton();
+  writeStorage(storageKey, updatedHistory);
 
+  return selectedQuestions;
 }
 
-
-/* =====================================================
-   7. LOCAL STORAGE - BEST SCORE
-===================================================== */
-
-function getBestScore() {
-
-    try {
-
-        const savedScore = localStorage.getItem(
-            QUIZ_CONFIG.storageKey
-        );
-
-        if (savedScore === null) {
-            return 0;
-        }
-
-        const parsedScore = Number(savedScore);
-
-        if (
-            Number.isFinite(parsedScore) &&
-            parsedScore >= 0 &&
-            parsedScore <= 100
-        ) {
-
-            return parsedScore;
-
-        }
-
-        return 0;
-
-    } catch (error) {
-
-        console.warn("Unable to read best score:", error);
-
-        return 0;
-
-    }
-
-}
-
-
-function saveBestScore(percentage) {
-
-    const previousBest = getBestScore();
-
-    const newBest = Math.max(previousBest, percentage);
-
-    try {
-
-        localStorage.setItem(
-            QUIZ_CONFIG.storageKey,
-            String(newBest)
-        );
-
-    } catch (error) {
-
-        console.warn("Unable to save best score:", error);
-
-    }
-
-    return newBest;
-
-}
-
-
-/* =====================================================
-   8. CATEGORY FILTERING
-===================================================== */
-
-function getFilteredQuestions() {
-
-    const selectedCategory = categorySelect.value;
-
-    quizCategory = selectedCategory;
-
-    if (selectedCategory === "All") {
-
-        return [...questions];
-
-    }
-
-    return questions.filter(question => {
-
-        return question.category === selectedCategory;
-
-    });
-
-}
-
-
-/* =====================================================
-   9. START QUIZ
-===================================================== */
+// ==========================================
+// START QUIZ
+// ==========================================
 
 function startQuiz() {
+  try {
+    validateQuestionBank();
 
-    // Stop any previous timer
+    const selectedCategory = getSelectedCategory();
 
-    stopTimer();
-
-    // Load selected category questions
-
-    quizQuestions = getFilteredQuestions();
-
-    // Prevent starting with an empty question list
-
-    if (quizQuestions.length === 0) {
-
-        alert("No questions are available for this category.");
-
-        return;
-
-    }
-
-    // Reset quiz variables
+    quizQuestions = getRandomQuestions(selectedCategory);
 
     currentQuestionIndex = 0;
 
     score = 0;
-
     correctAnswers = 0;
-
     incorrectAnswers = 0;
 
-    selectedAnswer = false;
-
-    quizCompleted = false;
-
-    // Update question count
-
-    totalQuestionsElement.textContent =
-        quizQuestions.length;
-
-    // Reset score display
+    answerLocked = false;
 
     updateLiveScore();
 
-    // Reset progress
+    totalQuestionsElement.textContent = quizQuestions.length;
 
-    updateProgressBar();
+    startScreen.style.display = "none";
+    resultScreen.style.display = "none";
+    quizScreen.style.display = "block";
 
-    // Show quiz screen
-
-    showScreen(quizScreen);
-
-    // Load first question
+    nextButton.style.display = "none";
 
     loadQuestion();
 
+  } catch (error) {
+    console.error("Unable to start quiz:", error);
+    alert(error.message || "Unable to start the quiz.");
+  }
 }
 
-
-/* =====================================================
-   10. LOAD QUESTION
-===================================================== */
+// ==========================================
+// LOAD QUESTION
+// ==========================================
 
 function loadQuestion() {
+  stopTimer();
 
-    stopTimer();
+  answerLocked = false;
 
-    selectedAnswer = false;
+  const question = quizQuestions[currentQuestionIndex];
 
-    const currentQuestion =
-        quizQuestions[currentQuestionIndex];
+  if (!question) {
+    showResults();
+    return;
+  }
 
-    // Update question counter
+  currentQuestionElement.textContent = currentQuestionIndex + 1;
+  totalQuestionsElement.textContent = quizQuestions.length;
 
-    currentQuestionElement.textContent =
-        currentQuestionIndex + 1;
+  questionCategory.textContent = question.category;
+  questionText.textContent = question.question;
 
-    totalQuestionsElement.textContent =
-        quizQuestions.length;
+  optionsContainer.innerHTML = "";
+  feedbackMessage.textContent = "";
+  feedbackMessage.className = "feedback-message";
 
-    // Update category
+  nextButton.style.display = "none";
 
-    categoryElement.textContent =
-        currentQuestion.category;
+  // Update progress using the number of completed questions.
+  const progress = (currentQuestionIndex / quizQuestions.length) * 100;
+  progressBar.style.width = `${progress}%`;
 
-    // Display question
+  question.options.forEach((option, index) => {
+    const button = document.createElement("button");
 
-    questionTextElement.textContent =
-        currentQuestion.question;
+    button.type = "button";
+    button.className = "option-btn";
+    button.textContent = option;
 
-    // Update progress
-
-    updateProgressBar();
-
-    // Clear previous feedback
-
-    feedbackMessage.textContent = "";
-
-    feedbackMessage.style.color = "";
-
-    // Reset next button
-
-    nextButton.disabled = true;
-
-    nextButton.textContent = "Next Question →";
-
-    // Clear previous options
-
-    optionsContainer.innerHTML = "";
-
-    // Generate answer buttons
-
-    currentQuestion.options.forEach((option, index) => {
-
-        const button = document.createElement("button");
-
-        button.type = "button";
-
-        button.className = "option-btn";
-
-        const letter = document.createElement("span");
-
-        letter.className = "option-letter";
-
-        letter.textContent =
-            String.fromCharCode(65 + index);
-
-        const optionText = document.createElement("span");
-
-        optionText.className = "option-text";
-
-        optionText.textContent = option;
-
-        button.appendChild(letter);
-
-        button.appendChild(optionText);
-
-        button.addEventListener("click", () => {
-
-            selectAnswer(index, button);
-
-        });
-
-        optionsContainer.appendChild(button);
-
+    button.addEventListener("click", () => {
+      selectAnswer(index);
     });
 
-    // Start countdown
+    optionsContainer.appendChild(button);
+  });
 
-    startTimer();
-
+  startTimer();
 }
 
+// ==========================================
+// ANSWER VALIDATION
+// ==========================================
 
-/* =====================================================
-   11. ANSWER SELECTION
-===================================================== */
+function selectAnswer(selectedIndex) {
+  if (answerLocked) return;
 
-function selectAnswer(selectedIndex, selectedButton) {
+  answerLocked = true;
+  stopTimer();
 
-    // Prevent multiple answers
+  const question = quizQuestions[currentQuestionIndex];
+  const optionButtons = optionsContainer.querySelectorAll("button");
 
-    if (selectedAnswer || quizCompleted) {
-        return;
+  optionButtons.forEach(button => {
+    button.disabled = true;
+  });
+
+  const correctIndex = question.answer;
+
+  if (selectedIndex === correctIndex) {
+    score++;
+    correctAnswers++;
+
+    optionButtons[selectedIndex].classList.add("correct");
+
+    feedbackMessage.textContent = "Correct answer! Well done.";
+    feedbackMessage.classList.add("correct-feedback");
+
+  } else {
+    incorrectAnswers++;
+
+    optionButtons[selectedIndex].classList.add("incorrect");
+    optionButtons[correctIndex].classList.add("correct");
+
+    feedbackMessage.textContent =
+      `Incorrect! Correct answer: ${question.options[correctIndex]}`;
+
+    feedbackMessage.classList.add("incorrect-feedback");
+  }
+
+  updateLiveScore();
+
+  nextButton.textContent =
+    currentQuestionIndex === quizQuestions.length - 1
+      ? "View Results"
+      : "Next Question";
+
+  nextButton.style.display = "block";
+}
+
+// ==========================================
+// TIMER
+// ==========================================
+
+function startTimer() {
+  stopTimer();
+
+  timeLeft = QUESTION_TIME;
+
+  timerElement.textContent = timeLeft;
+  timerElement.classList.remove("timer-warning");
+
+  timerInterval = setInterval(() => {
+    timeLeft--;
+
+    timerElement.textContent = timeLeft;
+
+    if (timeLeft <= 5) {
+      timerElement.classList.add("timer-warning");
     }
 
-    selectedAnswer = true;
-
-    stopTimer();
-
-    const currentQuestion =
-        quizQuestions[currentQuestionIndex];
-
-    const correctAnswer = currentQuestion.answer;
-
-    const optionButtons =
-        optionsContainer.querySelectorAll(".option-btn");
-
-    // Disable all options
-
-    disableOptions();
-
-    // Highlight correct answer
-
-    optionButtons[correctAnswer].classList.add("correct");
-
-    // Check selected answer
-
-    if (selectedIndex === correctAnswer) {
-
-        score++;
-
-        correctAnswers++;
-
-        feedbackMessage.textContent =
-            "✓ Correct Answer! Well Done!";
-
-        feedbackMessage.style.color = "#22c55e";
-
-    } else {
-
-        incorrectAnswers++;
-
-        selectedButton.classList.add("incorrect");
-
-        feedbackMessage.textContent =
-            "✗ Incorrect Answer! The correct answer is highlighted.";
-
-        feedbackMessage.style.color = "#ef4444";
-
+    if (timeLeft <= 0) {
+      handleTimeUp();
     }
 
-    // Update live statistics
-
-    updateLiveScore();
-
-    // Enable next button
-
-    enableNextButton();
-
+  }, 1000);
 }
 
-
-/* =====================================================
-   12. OPTION CONTROL
-===================================================== */
-
-function disableOptions() {
-
-    const optionButtons =
-        optionsContainer.querySelectorAll(".option-btn");
-
-    optionButtons.forEach(button => {
-
-        button.disabled = true;
-
-    });
-
+function stopTimer() {
+  if (timerInterval !== null) {
+    clearInterval(timerInterval);
+    timerInterval = null;
+  }
 }
 
+function handleTimeUp() {
+  if (answerLocked) return;
 
-function enableNextButton() {
+  answerLocked = true;
+  stopTimer();
 
-    nextButton.disabled = false;
+  incorrectAnswers++;
 
-    if (currentQuestionIndex === quizQuestions.length - 1) {
+  const question = quizQuestions[currentQuestionIndex];
+  const optionButtons = optionsContainer.querySelectorAll("button");
 
-        nextButton.textContent = "View Results →";
+  optionButtons.forEach(button => {
+    button.disabled = true;
+  });
 
-    } else {
+  optionButtons[question.answer].classList.add("correct");
 
-        nextButton.textContent = "Next Question →";
+  feedbackMessage.textContent =
+    `Time is up! Correct answer: ${question.options[question.answer]}`;
 
-    }
+  feedbackMessage.classList.add("incorrect-feedback");
 
+  updateLiveScore();
+
+  nextButton.textContent =
+    currentQuestionIndex === quizQuestions.length - 1
+      ? "View Results"
+      : "Next Question";
+
+  nextButton.style.display = "block";
 }
 
-
-/* =====================================================
-   13. LIVE SCORE TRACKING
-===================================================== */
+// ==========================================
+// LIVE SCORE
+// ==========================================
 
 function updateLiveScore() {
-
-    currentScoreElement.textContent = score;
-
-    liveCorrectElement.textContent = correctAnswers;
-
-    liveIncorrectElement.textContent = incorrectAnswers;
-
+  currentScoreElement.textContent = score;
+  liveCorrectElement.textContent = correctAnswers;
+  liveIncorrectElement.textContent = incorrectAnswers;
 }
 
-
-/* =====================================================
-   14. PROGRESS BAR
-===================================================== */
-
-function updateProgressBar() {
-
-    const totalQuestions = quizQuestions.length;
-
-    const progress =
-        totalQuestions > 0
-            ? (currentQuestionIndex / totalQuestions) * 100
-            : 0;
-
-    progressBar.style.width = `${progress}%`;
-
-    if (progressContainer) {
-
-        progressContainer.setAttribute(
-            "aria-valuenow",
-            String(Math.round(progress))
-        );
-
-    }
-
-}
-
-
-/* =====================================================
-   15. NEXT QUESTION
-===================================================== */
+// ==========================================
+// NEXT QUESTION
+// ==========================================
 
 function nextQuestion() {
+  if (!answerLocked) return;
 
-    if (!selectedAnswer || quizCompleted) {
-        return;
-    }
+  currentQuestionIndex++;
 
-    stopTimer();
-
-    currentQuestionIndex++;
-
-    if (currentQuestionIndex < quizQuestions.length) {
-
-        loadQuestion();
-
-    } else {
-
-        showResults();
-
-    }
-
+  if (currentQuestionIndex < quizQuestions.length) {
+    loadQuestion();
+  } else {
+    showResults();
+  }
 }
 
-
-/* =====================================================
-   16. DISPLAY FINAL RESULTS
-===================================================== */
+// ==========================================
+// RESULTS
+// ==========================================
 
 function showResults() {
+  stopTimer();
 
-    stopTimer();
+  quizScreen.style.display = "none";
+  resultScreen.style.display = "block";
 
-    quizCompleted = true;
+  const total = quizQuestions.length;
+  const percentage = Math.round((score / total) * 100);
 
-    showScreen(resultScreen);
-
-    const totalQuestions = quizQuestions.length;
-
-    // Calculate percentage
-
-    const percentage = Math.round(
-        (score / totalQuestions) * 100
-    );
-
-    // Save and retrieve best percentage
-
-    const bestPercentage = saveBestScore(percentage);
-
-    // Display final score
-
+  if (finalScoreElement) {
     finalScoreElement.textContent = score;
+  }
 
-    finalTotalElement.textContent = totalQuestions;
+  if (finalTotalElement) {
+    finalTotalElement.textContent = total;
+  }
 
-    percentageElement.textContent = percentage;
+  if (percentageElement) {
+    percentageElement.textContent = `${percentage}%`;
+  }
 
-    // Display answer statistics
+  if (correctCountElement) {
+    correctCountElement.textContent = correctAnswers;
+  }
 
-    correctAnswersElement.textContent = correctAnswers;
+  if (incorrectCountElement) {
+    incorrectCountElement.textContent = incorrectAnswers;
+  }
 
-    incorrectAnswersElement.textContent = incorrectAnswers;
+  progressBar.style.width = "100%";
 
-    // Display best score
-
-    bestScoreElement.textContent =
-        `${bestPercentage}%`;
-
-    // Display performance message
-
-    if (percentage === 100) {
-
-        resultMessageElement.textContent =
-            "Outstanding! You answered every question correctly!";
-
-    } else if (percentage >= 70) {
-
-        resultMessageElement.textContent =
-            "Excellent performance! Keep up the great work!";
-
-    } else if (percentage >= 40) {
-
-        resultMessageElement.textContent =
-            "Good effort! Keep learning and improving!";
-
-    } else {
-
-        resultMessageElement.textContent =
-            "Keep practicing! Every attempt makes you better.";
-
-    }
-
-    // Complete progress bar
-
-    progressBar.style.width = "100%";
-
-    if (progressContainer) {
-
-        progressContainer.setAttribute(
-            "aria-valuenow",
-            "100"
-        );
-
-    }
-
+  updateBestScore(percentage);
 }
 
+// ==========================================
+// BEST SCORE
+// ==========================================
 
-/* =====================================================
-   17. RESTART QUIZ
-===================================================== */
+function updateBestScore(currentPercentage) {
+  const previousBest = Number(readStorage(BEST_SCORE_KEY, 0)) || 0;
+
+  const newBest = Math.max(previousBest, currentPercentage);
+
+  writeStorage(BEST_SCORE_KEY, newBest);
+
+  if (bestScoreElement) {
+    bestScoreElement.textContent = `${newBest}%`;
+  }
+}
+
+function displayBestScore() {
+  const best = Number(readStorage(BEST_SCORE_KEY, 0)) || 0;
+
+  if (bestScoreElement) {
+    bestScoreElement.textContent = `${best}%`;
+  }
+}
+
+// ==========================================
+// RESTART QUIZ
+// ==========================================
 
 function restartQuiz() {
+  stopTimer();
 
-    stopTimer();
+  quizScreen.style.display = "none";
+  resultScreen.style.display = "none";
+  startScreen.style.display = "block";
 
-    startQuiz();
-
+  displayBestScore();
 }
 
+// ==========================================
+// EVENT LISTENERS
+// ==========================================
 
-/* =====================================================
-   18. EVENT LISTENERS
-===================================================== */
-
-startButton.addEventListener("click", startQuiz);
-
-nextButton.addEventListener("click", nextQuestion);
-
-restartButton.addEventListener("click", restartQuiz);
-
-
-/* =====================================================
-   19. INITIALIZE APPLICATION
-===================================================== */
-
-function initializeQuiz() {
-
-    // Display total available questions
-
-    totalQuestionsElement.textContent =
-        questions.length;
-
-    // Display stored best score
-
-    bestScoreElement.textContent =
-        `${getBestScore()}%`;
-
-    // Initialize timer
-
-    timerElement.textContent =
-        QUIZ_CONFIG.questionTime;
-
-    // Show start screen
-
-    showScreen(startScreen);
-
+if (startButton) {
+  startButton.addEventListener("click", startQuiz);
 }
 
+if (nextButton) {
+  nextButton.addEventListener("click", nextQuestion);
+}
 
-// Initialize application
+if (restartButton) {
+  restartButton.addEventListener("click", restartQuiz);
+}
 
-initializeQuiz();
+// ==========================================
+// INITIALIZATION
+// ==========================================
+
+displayBestScore();
+
+try {
+  validateQuestionBank();
+  console.log("Quiz App ready.");
+  console.log("Total questions:", questionBank.length);
+} catch (error) {
+  console.error("Question bank validation failed:", error);
+}
