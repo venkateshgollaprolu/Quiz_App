@@ -1,13 +1,13 @@
 # 🧠 Quiz App
 
-A modern, interactive, and responsive quiz application built using **HTML5, CSS3, and JavaScript**. Test your knowledge across multiple subjects, challenge yourself with timed questions, track your performance, and improve your highest score.
+A modern, interactive, and responsive Quiz Application built using **HTML5, CSS3, and JavaScript**. Test your knowledge across multiple subjects, challenge yourself with timed questions, track your performance, and improve your highest score.
 
 \<p align="center">
 &#x20; \<a href="[https://venkateshgollaprolu.github.io/Quiz_App/](https://venkateshgollaprolu.github.io/Quiz_App/)">
-&#x20;   \<img src="[https://img.shields.io/badge/🚀\_Live_Demo-Play_Quiz_App-6C63FF?style=for-the-badge](https://img.shields.io/badge/🚀_Live_Demo-Play_Quiz_App-6C63FF?style=for-the-badge)" alt="Live Demo">
+&#x20;   \<img src="[https://img.shields.io/badge/LIVE_DEMO-PLAY_QUIZ_APP-6C63FF?style=for-the-badge](https://img.shields.io/badge/LIVE_DEMO-PLAY_QUIZ_APP-6C63FF?style=for-the-badge)" alt="Live Demo">
 &#x20; \</a>
 &#x20; \<a href="[https://github.com/venkateshgollaprolu/Quiz_App](https://github.com/venkateshgollaprolu/Quiz_App)">
-&#x20;   \<img src="[https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github](https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge\&logo=github)" alt="GitHub Repository">
+&#x20;   \<img src="[https://img.shields.io/badge/GITHUB-VIEW_REPOSITORY-181717?style=for-the-badge&logo=github](https://img.shields.io/badge/GITHUB-VIEW_REPOSITORY-181717?style=for-the-badge\&logo=github)" alt="GitHub Repository">
 &#x20; \</a>
 \</p>
 
@@ -122,10 +122,10 @@ The application uses browser Local Storage to maintain data between visits.
 | Stored Information | Function                                         |
 | ------------------ | ------------------------------------------------ |
 | Best Score         | Preserves the highest quiz percentage            |
-| Used Question IDs  | Prevents unnecessary question repetition         |
+| Used Question IDs  | Tracks previously presented questions            |
 | Category History   | Maintains separate histories for quiz categories |
 
-**Important:** Stored information belongs to the browser on the current device. Clearing browser storage or using another browser may reset the saved data.
+**Note:** Saved information belongs to the browser on the current device. Clearing browser storage or using another browser may reset the saved data.
 
 ---
 
@@ -135,11 +135,8 @@ The application uses browser Local Storage to maintain data between visits.
 Quiz_App/
 │
 ├── index.html
-│
 ├── style.css
-│
 ├── script.js
-│
 ├── questions.js
 │
 ├── screenshots/
@@ -164,7 +161,7 @@ Quiz_App/
 ## 🎮 How to Use
 
 1. Open the [Quiz App](https://venkateshgollaprolu.github.io/Quiz_App/).
-2. Select a category.
+2. Select your preferred category.
 3. Click **Start Quiz**.
 4. Read the question carefully.
 5. Select an answer within 15 seconds.
@@ -193,17 +190,16 @@ The interface adapts to different screen sizes while maintaining usability and f
 
 ## 🧪 Testing and Quality Assurance
 
-The application has undergone functional, integration, and responsive testing. successfully completed the following testings.
+The application has undergone functional, integration, and responsive testing.
 
 - [x] Application loading and HTML structure
 - [x] CSS styling and interface rendering
-- [x] Category selection
-- [x] Question filtering
+- [x] Category selection and question filtering
 - [x] Randomized question selection
 - [x] Exactly 10 questions per attempt
 - [x] Question history management
-- [x] Countdown timer
-- [x] Progress bar
+- [x] Countdown timer functionality
+- [x] Progress bar functionality
 - [x] Correct and incorrect answer handling
 - [x] Score calculation
 - [x] Best score persistence
