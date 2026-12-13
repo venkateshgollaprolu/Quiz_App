@@ -1,75 +1,55 @@
 
-/* =====================================================
-   QUIZMASTER - QUIZ APPLICATION
-   CONSOLIDATED CSS
-   Responsive Dark Glassmorphism Design
-===================================================== */
+/* ==================================================
+   QUIZ APP — FINAL CONSOLIDATED STYLESHEET
+   Project: Quiz_App
+   Theme: Dark Navy + Purple Glassmorphism
+================================================== */
 
 
-/* =====================================================
-   1. GOOGLE FONTS
-===================================================== */
-
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
-
-
-/* =====================================================
-   2. ROOT VARIABLES
-===================================================== */
+/* ==================================================
+   01. GOOGLE FONT & ROOT VARIABLES
+================================================== */
 
 :root {
+    --bg-primary: #0b1120;
+    --bg-secondary: #111a2e;
 
-    /* Background Colors */
+    --surface: rgba(255, 255, 255, 0.06);
+    --surface-hover: rgba(255, 255, 255, 0.10);
 
-    --bg-primary: #0b1020;
-    --bg-secondary: #151d35;
-
-    --card-bg: rgba(255, 255, 255, 0.06);
-    --card-border: rgba(255, 255, 255, 0.12);
-
-
-    /* Theme Colors */
-
-    --primary: #7c5cff;
-    --primary-hover: #947cff;
-
-    --secondary: #21c8f6;
+    --primary: #8b5cf6;
+    --primary-light: #a78bfa;
+    --secondary: #6366f1;
 
     --success: #22c55e;
+    --success-bg: rgba(34, 197, 94, 0.15);
+
     --danger: #ef4444;
+    --danger-bg: rgba(239, 68, 68, 0.15);
+
     --warning: #f59e0b;
 
+    --text-primary: #f8fafc;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
 
-    /* Text Colors */
+    --border: rgba(255, 255, 255, 0.10);
 
-    --text-primary: #f4f6ff;
-    --text-secondary: #a8b0c7;
-
-
-    /* Layout */
-
-    --radius-sm: 10px;
-    --radius-md: 13px;
-    --radius-lg: 18px;
-    --radius-xl: 28px;
-
-
-    /* Effects */
-
-    --transition: 0.25s ease;
+    --radius-small: 10px;
+    --radius-medium: 16px;
+    --radius-large: 24px;
 
     --shadow:
-        0 25px 80px rgba(0, 0, 0, 0.35);
+        0 20px 60px rgba(0, 0, 0, 0.35);
 
-    --primary-shadow:
-        0 8px 25px rgba(124, 92, 255, 0.25);
-
+    --transition:
+        all 0.25s ease;
 }
 
 
-/* =====================================================
-   3. GLOBAL RESET
-===================================================== */
+/* ==================================================
+   02. GLOBAL RESET
+================================================== */
 
 * {
     margin: 0;
@@ -82,464 +62,481 @@ html {
 }
 
 body {
-
     min-height: 100vh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
 
     padding: 30px 16px;
 
-    font-family: 'Inter', sans-serif;
+    font-family: "Inter", sans-serif;
 
     color: var(--text-primary);
 
     background:
-
         radial-gradient(
-            circle at 15% 15%,
-            rgba(124, 92, 255, 0.20),
+            circle at top left,
+            rgba(99, 102, 241, 0.18),
             transparent 35%
         ),
-
         radial-gradient(
-            circle at 85% 80%,
-            rgba(33, 200, 246, 0.12),
+            circle at bottom right,
+            rgba(139, 92, 246, 0.16),
             transparent 35%
         ),
+        linear-gradient(
+            135deg,
+            var(--bg-primary),
+            var(--bg-secondary)
+        );
 
-        var(--bg-primary);
-
-    display: flex;
-
-    justify-content: center;
-
-    align-items: center;
-
+    line-height: 1.6;
 }
 
 
-/* =====================================================
-   4. MAIN APPLICATION CONTAINER
-===================================================== */
+/* ==================================================
+   03. MAIN APPLICATION CONTAINER
+================================================== */
 
 .app-container {
-
     width: 100%;
-
     max-width: 760px;
 
-    min-height: 650px;
+    padding: 35px;
 
-    padding: 30px;
+    position: relative;
 
-    background: rgba(21, 29, 53, 0.78);
+    background:
+        rgba(17, 26, 46, 0.88);
 
-    border: 1px solid var(--card-border);
+    border: 1px solid var(--border);
 
-    border-radius: var(--radius-xl);
+    border-radius: var(--radius-large);
 
     box-shadow: var(--shadow);
 
-    backdrop-filter: blur(18px);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
 
-    -webkit-backdrop-filter: blur(18px);
+    overflow: hidden;
+}
 
+.app-container::before {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 4px;
+
+    background:
+        linear-gradient(
+            90deg,
+            var(--primary),
+            var(--secondary),
+            #38bdf8
+        );
 }
 
 
-/* =====================================================
-   5. HEADER
-===================================================== */
+/* ==================================================
+   04. HEADER
+================================================== */
 
 .app-header {
-
     text-align: center;
 
     margin-bottom: 35px;
-
 }
 
 .logo {
-
     display: flex;
 
-    justify-content: center;
-
     align-items: center;
+    justify-content: center;
 
     gap: 12px;
 
+    margin-bottom: 8px;
 }
 
 .logo-icon {
-
-    font-size: 30px;
-
+    font-size: 35px;
 }
 
 .logo h1 {
-
-    font-size: 28px;
+    font-size: 30px;
 
     font-weight: 800;
 
     letter-spacing: -1px;
 
-    background: linear-gradient(
-        90deg,
-        #a78bfa,
-        #38bdf8
-    );
-
-    background-clip: text;
+    background:
+        linear-gradient(
+            90deg,
+            #c4b5fd,
+            #818cf8
+        );
 
     -webkit-background-clip: text;
+    background-clip: text;
 
-    color: transparent;
-
+    -webkit-text-fill-color: transparent;
 }
 
 .header-subtitle {
+    font-size: 14px;
 
-    margin-top: 8px;
-
-    color: var(--text-secondary);
-
-    font-size: 13px;
-
-    letter-spacing: 1px;
-
+    color: var(--text-muted);
 }
 
 
-/* =====================================================
-   6. SCREEN MANAGEMENT
-===================================================== */
+/* ==================================================
+   05. SCREEN COMMON STYLES
+================================================== */
 
 .screen {
-
-    display: none;
+    width: 100%;
 
     animation: fadeIn 0.4s ease;
-
-}
-
-.screen.active {
-
-    display: block;
-
 }
 
 @keyframes fadeIn {
-
     from {
-
         opacity: 0;
-
         transform: translateY(12px);
-
     }
 
     to {
-
         opacity: 1;
-
         transform: translateY(0);
-
     }
-
 }
 
 
-/* =====================================================
-   7. START SCREEN
-===================================================== */
+/* ==================================================
+   06. START SCREEN
+================================================== */
 
-.welcome-content {
-
+.start-screen {
     text-align: center;
 
-    padding: 35px 10px;
-
+    padding: 15px 5px 20px;
 }
 
 .welcome-icon {
+    width: 85px;
+    height: 85px;
 
-    font-size: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 
-    margin-bottom: 22px;
+    margin: 0 auto 22px;
 
-    animation: float 3s ease-in-out infinite;
+    font-size: 42px;
 
+    border-radius: 50%;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(139, 92, 246, 0.25),
+            rgba(99, 102, 241, 0.15)
+        );
+
+    border: 1px solid rgba(167, 139, 250, 0.25);
+
+    box-shadow:
+        0 0 35px rgba(139, 92, 246, 0.15);
 }
 
-@keyframes float {
+.start-screen h2 {
+    font-size: 25px;
 
-    0%, 100% {
+    font-weight: 700;
 
-        transform: translateY(0);
-
-    }
-
-    50% {
-
-        transform: translateY(-9px);
-
-    }
-
+    margin-bottom: 12px;
 }
 
-.welcome-content h2 {
+.welcome-description {
+    max-width: 500px;
 
-    font-size: 29px;
-
-    line-height: 1.35;
-
-    margin-bottom: 14px;
-
-}
-
-.welcome-content > p {
-
-    max-width: 480px;
-
-    margin: 0 auto;
-
-    color: var(--text-secondary);
-
-    line-height: 1.7;
+    margin: 0 auto 28px;
 
     font-size: 14px;
 
+    color: var(--text-secondary);
 }
 
 
-/* =====================================================
-   8. QUIZ INFORMATION CARDS
-===================================================== */
-
-.quiz-info {
-
-    display: flex;
-
-    justify-content: center;
-
-    flex-wrap: wrap;
-
-    gap: 12px;
-
-    margin: 32px 0;
-
-}
-
-.info-item {
-
-    display: flex;
-
-    align-items: center;
-
-    gap: 8px;
-
-    padding: 13px 15px;
-
-    background: var(--card-bg);
-
-    border: 1px solid var(--card-border);
-
-    border-radius: var(--radius-md);
-
-    font-size: 12px;
-
-}
-
-.info-item span {
-
-    font-size: 16px;
-
-}
-
-.info-item strong {
-
-    font-weight: 600;
-
-}
-
-
-/* =====================================================
-   9. CATEGORY SELECTION
-===================================================== */
+/* ==================================================
+   07. CATEGORY SELECTION
+================================================== */
 
 .category-selection {
-
     width: 100%;
-
-    max-width: 350px;
+    max-width: 420px;
 
     margin: 0 auto 25px;
 
     text-align: left;
-
 }
 
 .category-selection label {
-
     display: block;
 
-    margin-bottom: 10px;
+    margin-bottom: 9px;
 
-    color: var(--text-secondary);
-
-    font-size: 12px;
+    font-size: 13px;
 
     font-weight: 600;
 
+    color: var(--text-secondary);
 }
 
-.category-selection select {
-
+#category-select {
     width: 100%;
 
-    padding: 14px 15px;
+    padding: 14px 16px;
 
     color: var(--text-primary);
 
-    background: rgba(255, 255, 255, 0.07);
-
-    border: 1px solid var(--card-border);
-
-    border-radius: var(--radius-md);
-
     font-family: inherit;
+    font-size: 14px;
 
-    font-size: 13px;
+    font-weight: 500;
+
+    background: #1e293b;
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius-small);
 
     outline: none;
 
     cursor: pointer;
 
     transition: var(--transition);
-
 }
 
-.category-selection select:focus {
+#category-select:hover {
+    border-color: var(--primary-light);
+}
 
+#category-select:focus {
     border-color: var(--primary);
 
     box-shadow:
-        0 0 0 3px rgba(124, 92, 255, 0.15);
-
+        0 0 0 3px rgba(139, 92, 246, 0.15);
 }
 
-.category-selection select option {
+#category-select option {
+    color: var(--text-primary);
 
-    color: #ffffff;
-
-    background: #151d35;
-
+    background: #1e293b;
 }
 
 
-/* =====================================================
-   10. PRIMARY BUTTON
-===================================================== */
+/* ==================================================
+   08. QUIZ FEATURES
+================================================== */
+
+.quiz-features {
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 12px;
+
+    margin: 28px 0;
+}
+
+.feature-item {
+    display: flex;
+
+    flex-direction: column;
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 8px;
+
+    padding: 17px 8px;
+
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius-medium);
+
+    transition: var(--transition);
+}
+
+.feature-item:hover {
+    background: var(--surface-hover);
+
+    transform: translateY(-3px);
+}
+
+.feature-item span {
+    font-size: 23px;
+}
+
+.feature-item p {
+    font-size: 11px;
+
+    font-weight: 600;
+
+    color: var(--text-secondary);
+}
+
+
+/* ==================================================
+   09. PRIMARY BUTTON
+================================================== */
 
 .primary-btn {
+    width: 100%;
 
-    border: none;
+    max-width: 420px;
 
-    border-radius: var(--radius-md);
+    display: flex;
 
-    padding: 15px 28px;
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+
+    margin: 20px auto 0;
+
+    padding: 15px 22px;
 
     color: #ffffff;
-
-    background: linear-gradient(
-        110deg,
-        var(--primary),
-        #5b8cff
-    );
 
     font-family: inherit;
 
-    font-size: 14px;
+    font-size: 15px;
 
     font-weight: 700;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--primary),
+            var(--secondary)
+        );
+
+    border: none;
+
+    border-radius: var(--radius-small);
 
     cursor: pointer;
 
     transition: var(--transition);
 
-    box-shadow: var(--primary-shadow);
-
+    box-shadow:
+        0 8px 25px rgba(139, 92, 246, 0.22);
 }
 
-.primary-btn:hover:not(:disabled) {
-
+.primary-btn:hover {
     transform: translateY(-3px);
 
     box-shadow:
-        0 12px 30px rgba(124, 92, 255, 0.4);
-
+        0 12px 30px rgba(139, 92, 246, 0.35);
 }
 
-.primary-btn:active:not(:disabled) {
+.primary-btn:active {
+    transform: scale(0.98);
+}
 
-    transform: scale(0.97);
+.primary-btn:focus-visible {
+    outline: 3px solid var(--primary-light);
 
+    outline-offset: 4px;
+}
+
+.primary-btn span {
+    font-size: 19px;
 }
 
 .primary-btn:disabled {
-
-    opacity: 0.45;
+    opacity: 0.6;
 
     cursor: not-allowed;
 
-    box-shadow: none;
-
+    transform: none;
 }
 
 
-/* =====================================================
-   11. QUIZ TOP BAR
-===================================================== */
+/* ==================================================
+   10. START SCREEN BEST SCORE
+================================================== */
+
+.start-best-score {
+    margin-top: 25px;
+}
+
+.start-best-score p {
+    font-size: 13px;
+
+    color: var(--text-muted);
+}
+
+.start-best-score strong {
+    color: #fbbf24;
+
+    font-size: 15px;
+}
+
+
+/* ==================================================
+   11. QUIZ SCREEN
+================================================== */
+
+.quiz-screen {
+    padding: 5px 0 10px;
+}
+
+
+/* ==================================================
+   12. QUIZ TOP BAR
+================================================== */
 
 .quiz-top-bar {
-
     display: flex;
 
-    justify-content: space-between;
-
     align-items: center;
+    justify-content: space-between;
 
     gap: 15px;
 
-    margin-bottom: 20px;
-
+    margin-bottom: 18px;
 }
 
 .question-counter {
+    display: flex;
+
+    align-items: center;
+
+    gap: 7px;
+
+    font-size: 14px;
 
     color: var(--text-secondary);
-
-    font-size: 13px;
-
-    font-weight: 600;
-
 }
 
-.question-counter span {
-
+.question-counter strong {
     color: var(--text-primary);
 
-    font-weight: 700;
-
+    font-weight: 800;
 }
 
-
-/* =====================================================
-   12. TIMER
-===================================================== */
-
-.timer {
-
+.timer-container {
     display: flex;
 
     align-items: center;
@@ -548,861 +545,860 @@ body {
 
     gap: 7px;
 
-    min-width: 75px;
+    min-width: 100px;
 
-    padding: 10px 15px;
-
-    color: var(--text-primary);
-
-    background: rgba(124, 92, 255, 0.12);
-
-    border: 1px solid rgba(124, 92, 255, 0.35);
-
-    border-radius: var(--radius-sm);
+    padding: 8px 13px;
 
     font-size: 14px;
 
     font-weight: 700;
 
-    transition: var(--transition);
+    color: #fbbf24;
 
+    background: rgba(245, 158, 11, 0.10);
+
+    border: 1px solid rgba(245, 158, 11, 0.25);
+
+    border-radius: 30px;
 }
 
-.timer span {
+.timer-icon {
+    font-size: 16px;
+}
+
+#timer {
+    font-size: 17px;
+
+    font-weight: 800;
 
     font-variant-numeric: tabular-nums;
+}
 
+.timer-warning {
+    color: #ff4d4d !important;
+
+    animation: timerPulse 0.7s infinite alternate;
+}
+
+@keyframes timerPulse {
+    from {
+        opacity: 1;
+    }
+
+    to {
+        opacity: 0.55;
+    }
 }
 
 
-/* =====================================================
+/* ==================================================
    13. PROGRESS BAR
-===================================================== */
+================================================== */
 
 .progress-container {
-
     width: 100%;
 
     height: 8px;
 
-    margin-bottom: 32px;
-
-    background: rgba(255, 255, 255, 0.09);
-
-    border-radius: 20px;
+    margin-bottom: 22px;
 
     overflow: hidden;
 
+    background: rgba(255, 255, 255, 0.08);
+
+    border-radius: 30px;
 }
 
 .progress-bar {
-
     width: 0%;
 
     height: 100%;
 
-    background: linear-gradient(
-        90deg,
-        var(--primary),
-        var(--secondary)
-    );
-
-    border-radius: inherit;
-
-    transition: width 0.4s ease;
-
-}
-
-
-/* =====================================================
-   14. QUESTION CONTAINER
-===================================================== */
-
-.question-container {
-
-    margin-bottom: 25px;
-
-}
-
-.category-label {
-
-    display: inline-block;
-
-    padding: 7px 12px;
-
-    margin-bottom: 15px;
-
-    color: #b8a9ff;
-
-    background: rgba(124, 92, 255, 0.15);
-
-    border: 1px solid rgba(124, 92, 255, 0.25);
+    background:
+        linear-gradient(
+            90deg,
+            var(--primary),
+            #38bdf8
+        );
 
     border-radius: 30px;
+
+    transition: width 0.4s ease;
+}
+
+
+/* ==================================================
+   14. QUESTION CATEGORY
+================================================== */
+
+.question-category-container {
+    margin-bottom: 15px;
+}
+
+.question-category {
+    display: inline-block;
+
+    padding: 6px 12px;
+
+    color: #c4b5fd;
 
     font-size: 11px;
 
     font-weight: 700;
 
+    letter-spacing: 0.5px;
+
+    background: rgba(139, 92, 246, 0.13);
+
+    border: 1px solid rgba(139, 92, 246, 0.22);
+
+    border-radius: 30px;
+
+    text-transform: uppercase;
+}
+
+
+/* ==================================================
+   15. QUESTION CONTAINER
+================================================== */
+
+.question-container {
+    margin-bottom: 25px;
 }
 
 .question-container h2 {
-
     font-size: 21px;
-
-    line-height: 1.6;
 
     font-weight: 700;
 
-    overflow-wrap: anywhere;
-
-}
-
-
-/* =====================================================
-   15. ANSWER OPTIONS
-===================================================== */
-
-.options-container {
-
-    display: grid;
-
-    grid-template-columns: 1fr 1fr;
-
-    gap: 14px;
-
-}
-
-.option-btn {
-
-    display: flex;
-
-    align-items: center;
-
-    gap: 13px;
-
-    width: 100%;
-
-    min-height: 65px;
-
-    padding: 13px 15px;
+    line-height: 1.5;
 
     color: var(--text-primary);
 
-    background: var(--card-bg);
+    overflow-wrap: anywhere;
+}
 
-    border: 1px solid var(--card-border);
 
-    border-radius: var(--radius-md);
+/* ==================================================
+   16. ANSWER OPTIONS
+================================================== */
 
-    font-family: inherit;
+.options-container {
+    display: grid;
+
+    grid-template-columns: 1fr;
+
+    gap: 12px;
+}
+
+.option-btn {
+    width: 100%;
+
+    min-height: 58px;
+
+    padding: 15px 18px;
 
     text-align: left;
 
-    font-size: 13px;
+    color: var(--text-secondary);
+
+    font-family: inherit;
+
+    font-size: 14px;
+
+    font-weight: 500;
+
+    line-height: 1.5;
+
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius-medium);
 
     cursor: pointer;
 
     transition: var(--transition);
 
+    overflow-wrap: anywhere;
 }
 
 .option-btn:hover:not(:disabled) {
+    color: #ffffff;
+
+    background: rgba(139, 92, 246, 0.12);
 
     border-color: var(--primary);
 
-    background: rgba(124, 92, 255, 0.12);
-
-    transform: translateY(-2px);
-
+    transform: translateX(4px);
 }
 
-.option-letter {
+.option-btn:focus-visible {
+    outline: 2px solid var(--primary-light);
 
-    display: flex;
-
-    align-items: center;
-
-    justify-content: center;
-
-    flex-shrink: 0;
-
-    min-width: 30px;
-
-    height: 30px;
-
-    border-radius: 8px;
-
-    background: rgba(255, 255, 255, 0.09);
-
-    font-size: 12px;
-
-    font-weight: 800;
-
+    outline-offset: 3px;
 }
-
-.option-text {
-
-    line-height: 1.5;
-
-    overflow-wrap: anywhere;
-
-}
-
-
-/* Correct Answer */
-
-.option-btn.correct {
-
-    border-color: var(--success);
-
-    background: rgba(34, 197, 94, 0.15);
-
-    color: #86efac;
-
-}
-
-
-/* Incorrect Answer */
-
-.option-btn.incorrect {
-
-    border-color: var(--danger);
-
-    background: rgba(239, 68, 68, 0.15);
-
-    color: #fca5a5;
-
-}
-
-
-/* Disabled Options */
 
 .option-btn:disabled {
-
     cursor: default;
-
-    transform: none;
-
 }
 
 
-/* =====================================================
-   16. FEEDBACK MESSAGE
-===================================================== */
+/* ==================================================
+   17. CORRECT ANSWER
+================================================== */
+
+.option-btn.correct {
+    color: #86efac;
+
+    background: var(--success-bg);
+
+    border: 1px solid var(--success);
+
+    font-weight: 700;
+}
+
+
+/* ==================================================
+   18. INCORRECT ANSWER
+================================================== */
+
+.option-btn.incorrect {
+    color: #fca5a5;
+
+    background: var(--danger-bg);
+
+    border: 1px solid var(--danger);
+
+    font-weight: 700;
+}
+
+
+/* ==================================================
+   19. ANSWER FEEDBACK
+================================================== */
 
 .feedback-message {
+    min-height: 28px;
 
-    min-height: 25px;
-
-    margin-top: 18px;
+    margin-top: 17px;
 
     font-size: 13px;
 
     font-weight: 600;
 
     line-height: 1.5;
+}
 
-    text-align: center;
+.correct-feedback {
+    color: #4ade80;
+}
 
+.incorrect-feedback {
+    color: #f87171;
 }
 
 
-/* =====================================================
-   17. QUIZ FOOTER
-===================================================== */
-
-.quiz-footer {
-
-    display: flex;
-
-    justify-content: space-between;
-
-    align-items: center;
-
-    gap: 15px;
-
-    margin-top: 20px;
-
-    padding-top: 20px;
-
-    border-top: 1px solid var(--card-border);
-
-}
-
-
-/* =====================================================
-   18. LIVE SCORE DASHBOARD
-===================================================== */
-
-.score-display {
-
-    display: flex;
-
-    flex-wrap: wrap;
-
-    align-items: center;
-
-    gap: 12px;
-
-}
-
-.score-display div {
-
-    font-size: 12px;
-
-    font-weight: 600;
-
-    white-space: nowrap;
-
-}
-
-#current-score {
-
-    color: #a78bfa;
-
-    font-weight: 800;
-
-}
-
-#live-correct {
-
-    color: var(--success);
-
-    font-weight: 800;
-
-}
-
-#live-incorrect {
-
-    color: var(--danger);
-
-    font-weight: 800;
-
-}
-
-
-/* =====================================================
-   19. RESULT SCREEN
-===================================================== */
-
-.result-content {
-
-    text-align: center;
-
-    padding: 20px 10px;
-
-}
-
-.result-icon {
-
-    font-size: 65px;
-
-    margin-bottom: 18px;
-
-}
-
-.result-content h2 {
-
-    font-size: 27px;
-
-    margin-bottom: 12px;
-
-}
-
-.result-content > p {
-
-    color: var(--text-secondary);
-
-    font-size: 13px;
-
-    line-height: 1.6;
-
-}
-
-
-/* =====================================================
-   20. FINAL SCORE CARD
-===================================================== */
-
-.score-card {
-
-    margin: 28px auto;
-
-    padding: 25px;
-
-    max-width: 300px;
-
-    background: linear-gradient(
-        135deg,
-        rgba(124, 92, 255, 0.20),
-        rgba(33, 200, 246, 0.10)
-    );
-
-    border: 1px solid rgba(124, 92, 255, 0.30);
-
-    border-radius: var(--radius-lg);
-
-}
-
-.score-card > span {
-
-    color: var(--text-secondary);
-
-    font-size: 12px;
-
-}
-
-.score-card h3 {
-
-    margin: 12px 0;
-
-    font-size: 42px;
-
-    font-weight: 800;
-
-    font-variant-numeric: tabular-nums;
-
-}
-
-.score-card p {
-
-    color: var(--secondary);
-
-    font-size: 13px;
-
-    font-weight: 700;
-
-}
-
-
-/* =====================================================
-   21. RESULT STATISTICS
-===================================================== */
-
-.result-details {
-
+/* ==================================================
+   20. LIVE SCORE TRACKING
+================================================== */
+
+.live-score-container {
     display: grid;
 
     grid-template-columns: repeat(3, 1fr);
 
-    gap: 10px;
+    gap: 12px;
 
-    margin-bottom: 28px;
+    margin-top: 25px;
 
+    padding: 17px;
+
+    background: rgba(255, 255, 255, 0.035);
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius-medium);
 }
 
-.result-item {
-
+.live-score-item {
     display: flex;
 
     flex-direction: column;
 
     align-items: center;
 
-    justify-content: center;
+    gap: 6px;
 
-    gap: 10px;
-
-    min-width: 0;
-
-    padding: 15px 8px;
-
-    background: var(--card-bg);
-
-    border: 1px solid var(--card-border);
-
-    border-radius: var(--radius-md);
-
-    font-size: 11px;
-
-    color: var(--text-secondary);
-
+    text-align: center;
 }
 
-.result-item strong {
+.live-score-item span {
+    font-size: 11px;
 
-    color: var(--text-primary);
+    color: var(--text-muted);
 
-    font-size: 19px;
+    font-weight: 600;
+}
+
+.live-score-item strong {
+    font-size: 21px;
 
     font-weight: 800;
 
-    overflow-wrap: anywhere;
+    color: var(--text-primary);
 
+    font-variant-numeric: tabular-nums;
+}
+
+#live-correct {
+    color: var(--success);
+}
+
+#live-incorrect {
+    color: var(--danger);
 }
 
 
-/* =====================================================
-   22. FOOTER
-===================================================== */
+/* ==================================================
+   21. NEXT QUESTION BUTTON
+================================================== */
 
-.app-footer {
+.next-btn {
+    margin-top: 25px;
+}
 
-    margin-top: 30px;
 
-    padding-top: 18px;
+/* ==================================================
+   22. RESULT SCREEN
+================================================== */
 
-    border-top: 1px solid var(--card-border);
+.result-screen {
+    padding: 15px 5px 10px;
 
     text-align: center;
+}
+
+.result-icon {
+    width: 85px;
+    height: 85px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    margin: 0 auto 18px;
+
+    font-size: 43px;
+
+    border-radius: 50%;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(245, 158, 11, 0.20),
+            rgba(234, 179, 8, 0.08)
+        );
+
+    border: 1px solid rgba(245, 158, 11, 0.25);
+}
+
+.result-screen h2 {
+    font-size: 27px;
+
+    font-weight: 800;
+
+    margin-bottom: 8px;
+}
+
+.result-subtitle {
+    font-size: 13px;
+
+    color: var(--text-muted);
+
+    margin-bottom: 28px;
+}
+
+
+/* ==================================================
+   23. FINAL SCORE CIRCLE
+================================================== */
+
+.final-score-container {
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    margin: 25px 0;
+}
+
+.score-circle {
+    width: 150px;
+    height: 150px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 5px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(139, 92, 246, 0.20),
+            rgba(99, 102, 241, 0.10)
+        );
+
+    border: 5px solid rgba(139, 92, 246, 0.55);
+
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 35px rgba(139, 92, 246, 0.15);
+}
+
+.score-circle strong {
+    font-size: 42px;
+
+    font-weight: 800;
+
+    color: #c4b5fd;
+}
+
+.score-circle span {
+    font-size: 20px;
+
+    color: var(--text-secondary);
+}
+
+.score-label {
+    margin-top: 12px;
+
+    font-size: 13px;
+
+    color: var(--text-muted);
+}
+
+
+/* ==================================================
+   24. ACCURACY PERCENTAGE
+================================================== */
+
+.percentage-container {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    margin: 20px 0;
+
+    padding: 16px 18px;
+
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius-medium);
+}
+
+.percentage-container span {
+    font-size: 14px;
+
+    font-weight: 600;
+
+    color: var(--text-secondary);
+}
+
+.percentage-container strong {
+    font-size: 22px;
+
+    color: #c4b5fd;
+
+    font-weight: 800;
+}
+
+
+/* ==================================================
+   25. RESULT STATISTICS
+================================================== */
+
+.result-stats {
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 13px;
+
+    margin: 20px 0;
+}
+
+.result-stat {
+    padding: 19px 12px;
+
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius-medium);
+}
+
+.result-stat span {
+    display: block;
+
+    margin-bottom: 7px;
+
+    font-size: 22px;
+}
+
+.result-stat p {
+    font-size: 12px;
+
+    color: var(--text-muted);
+
+    margin-bottom: 7px;
+}
+
+.result-stat strong {
+    font-size: 25px;
+
+    font-weight: 800;
+}
+
+.correct-stat strong {
+    color: var(--success);
+}
+
+.incorrect-stat strong {
+    color: var(--danger);
+}
+
+
+/* ==================================================
+   26. RESULT BEST SCORE
+================================================== */
+
+.result-best-score {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 16px 18px;
+
+    margin: 20px 0;
+
+    background: rgba(245, 158, 11, 0.08);
+
+    border: 1px solid rgba(245, 158, 11, 0.22);
+
+    border-radius: var(--radius-medium);
+}
+
+.result-best-score span {
+    font-size: 13px;
 
     color: var(--text-secondary);
 
-    font-size: 11px;
+    font-weight: 600;
+}
 
+.result-best-score strong {
+    color: #fbbf24;
+
+    font-size: 20px;
+
+    font-weight: 800;
+}
+
+
+/* ==================================================
+   27. RESTART BUTTON
+================================================== */
+
+.restart-btn {
+    margin-top: 25px;
+}
+
+
+/* ==================================================
+   28. FOOTER
+================================================== */
+
+.app-footer {
+    margin-top: 35px;
+
+    padding-top: 22px;
+
+    text-align: center;
+
+    border-top: 1px solid var(--border);
 }
 
 .app-footer p {
+    font-size: 12px;
 
-    line-height: 1.6;
+    color: var(--text-secondary);
+}
 
+.app-footer .copyright {
+    margin-top: 7px;
+
+    font-size: 10px;
+
+    color: var(--text-muted);
 }
 
 
-/* =====================================================
-   23. ACCESSIBILITY
-===================================================== */
-
-button:focus-visible,
-select:focus-visible {
-
-    outline: 3px solid var(--secondary);
-
-    outline-offset: 3px;
-
-}
-
-button,
-select {
-
-    -webkit-tap-highlight-color: transparent;
-
-}
-
-
-/* =====================================================
-   24. TABLET RESPONSIVE DESIGN
-===================================================== */
+/* ==================================================
+   29. RESPONSIVE DESIGN — TABLETS
+================================================== */
 
 @media (max-width: 768px) {
 
     body {
-
-        padding: 20px 12px;
-
+        padding: 22px 14px;
     }
 
     .app-container {
+        max-width: 650px;
 
-        max-width: 680px;
-
-        padding: 25px;
-
+        padding: 28px;
     }
 
-    .welcome-content h2 {
-
-        font-size: 26px;
-
+    .start-screen h2 {
+        font-size: 23px;
     }
 
     .question-container h2 {
-
         font-size: 19px;
-
     }
 
 }
 
 
-/* =====================================================
-   25. MOBILE RESPONSIVE DESIGN
-===================================================== */
+/* ==================================================
+   30. RESPONSIVE DESIGN — MOBILE
+================================================== */
 
 @media (max-width: 600px) {
 
     body {
-
         padding: 15px 10px;
 
         align-items: flex-start;
-
     }
 
     .app-container {
+        padding: 23px 17px;
 
-        min-height: auto;
+        border-radius: 19px;
 
-        padding: 22px 17px;
-
-        border-radius: 20px;
-
+        margin: auto 0;
     }
 
     .app-header {
-
-        margin-bottom: 20px;
-
+        margin-bottom: 27px;
     }
 
     .logo h1 {
-
-        font-size: 24px;
-
+        font-size: 26px;
     }
 
     .logo-icon {
-
-        font-size: 27px;
-
+        font-size: 30px;
     }
 
-    .welcome-content {
-
-        padding: 25px 0;
-
+    .header-subtitle {
+        font-size: 12px;
     }
 
-    .welcome-content h2 {
-
-        font-size: 23px;
-
+    .start-screen h2 {
+        font-size: 21px;
     }
 
-    .welcome-icon {
-
-        font-size: 52px;
-
-    }
-
-    .welcome-content > p {
-
+    .welcome-description {
         font-size: 13px;
-
     }
 
-    .quiz-info {
-
-        flex-direction: column;
-
-        align-items: stretch;
-
-        margin: 25px 0;
-
+    .quiz-features {
+        gap: 8px;
     }
 
-    .info-item {
-
-        justify-content: center;
-
+    .feature-item {
+        padding: 14px 5px;
     }
 
-    .category-selection {
-
-        max-width: 100%;
-
-    }
-
-    .options-container {
-
-        grid-template-columns: 1fr;
-
-        gap: 10px;
-
+    .feature-item p {
+        font-size: 10px;
     }
 
     .question-container h2 {
-
         font-size: 18px;
-
     }
 
     .option-btn {
+        padding: 14px;
 
-        min-height: 58px;
-
+        font-size: 13px;
     }
 
-    .quiz-footer {
+    .live-score-container {
+        gap: 6px;
 
-        align-items: flex-start;
-
+        padding: 14px 7px;
     }
 
-    .score-display {
-
-        gap: 8px;
-
-    }
-
-    .score-display div {
-
-        font-size: 11px;
-
-    }
-
-    .quiz-footer .primary-btn {
-
-        padding: 13px 15px;
-
-        font-size: 12px;
-
-    }
-
-    .result-content h2 {
-
-        font-size: 23px;
-
-    }
-
-    .result-details {
-
-        gap: 7px;
-
-    }
-
-    .result-item {
-
-        padding: 12px 5px;
-
+    .live-score-item span {
         font-size: 10px;
-
     }
 
-    .result-item strong {
+    .live-score-item strong {
+        font-size: 19px;
+    }
 
-        font-size: 17px;
-
+    .result-screen h2 {
+        font-size: 24px;
     }
 
 }
 
 
-/* =====================================================
-   26. SMALL MOBILE RESPONSIVE DESIGN
-===================================================== */
+/* ==================================================
+   31. SMALL MOBILE SCREENS
+================================================== */
 
 @media (max-width: 400px) {
 
+    body {
+        padding: 10px 7px;
+    }
+
     .app-container {
+        padding: 20px 13px;
+    }
 
-        padding: 18px 13px;
+    .logo h1 {
+        font-size: 23px;
+    }
 
+    .start-screen h2 {
+        font-size: 19px;
+    }
+
+    .quiz-features {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .feature-item span {
+        font-size: 20px;
+    }
+
+    .feature-item p {
+        font-size: 9px;
     }
 
     .quiz-top-bar {
-
-        gap: 8px;
-
+        gap: 7px;
     }
 
     .question-counter {
-
-        font-size: 11px;
-
-    }
-
-    .timer {
-
-        min-width: 65px;
-
-        padding: 8px 10px;
+        gap: 5px;
 
         font-size: 12px;
-
     }
 
-    .quiz-footer {
+    .timer-container {
+        min-width: 85px;
 
-        flex-direction: column;
+        padding: 7px 9px;
 
-        align-items: stretch;
-
-    }
-
-    .score-display {
-
-        justify-content: space-between;
-
-    }
-
-    .quiz-footer .primary-btn {
-
-        width: 100%;
-
-    }
-
-    .score-card h3 {
-
-        font-size: 36px;
-
-    }
-
-    .result-item {
-
-        font-size: 9px;
-
-    }
-
-}
-
-
-/* =====================================================
-   27. EXTRA SMALL MOBILE
-===================================================== */
-
-@media (max-width: 320px) {
-
-    body {
-
-        padding: 10px 6px;
-
-    }
-
-    .app-container {
-
-        padding: 16px 10px;
-
-    }
-
-    .welcome-content h2 {
-
-        font-size: 20px;
-
+        font-size: 12px;
     }
 
     .question-container h2 {
-
         font-size: 16px;
-
     }
 
-    .score-display {
-
-        gap: 6px;
-
+    .live-score-item span {
+        font-size: 9px;
     }
 
-    .score-display div {
+    .live-score-item strong {
+        font-size: 17px;
+    }
 
+    .score-circle {
+        width: 130px;
+        height: 130px;
+    }
+
+    .score-circle strong {
+        font-size: 36px;
+    }
+
+    .result-stat p {
         font-size: 10px;
+    }
 
+    .result-stat strong {
+        font-size: 22px;
     }
 
 }
 
 
-/* =====================================================
-   28. REDUCED MOTION ACCESSIBILITY
-===================================================== */
+/* ==================================================
+   32. EXTRA SMALL SCREENS
+================================================== */
+
+@media (max-width: 320px) {
+
+    .app-container {
+        padding: 17px 10px;
+    }
+
+    .logo h1 {
+        font-size: 21px;
+    }
+
+    .quiz-features {
+        gap: 5px;
+    }
+
+    .feature-item p {
+        font-size: 8px;
+    }
+
+    .primary-btn {
+        padding: 13px;
+
+        font-size: 13px;
+    }
+
+    .live-score-container {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .result-stats {
+        gap: 7px;
+    }
+
+}
+
+
+/* ==================================================
+   33. ACCESSIBILITY — REDUCED MOTION
+================================================== */
 
 @media (prefers-reduced-motion: reduce) {
 
     *,
     *::before,
     *::after {
-
         scroll-behavior: auto !important;
 
         animation-duration: 0.01ms !important;
@@ -1410,7 +1406,23 @@ select {
         animation-iteration-count: 1 !important;
 
         transition-duration: 0.01ms !important;
-
     }
 
 }
+
+
+/* ==================================================
+   34. ACCESSIBILITY — KEYBOARD FOCUS
+================================================== */
+
+button:focus-visible,
+select:focus-visible {
+    outline: 3px solid var(--primary-light);
+
+    outline-offset: 3px;
+}
+
+
+/* ==================================================
+   END OF QUIZ APP STYLESHEET
+================================================== */
